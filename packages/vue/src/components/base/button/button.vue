@@ -10,23 +10,30 @@
 			`star-ui-color-bg-${theme}`,
 			`star-ui-size-${size}`,
 		]"
+		@click="handleClick"
 	>
+		<icon-loading v-if="loading" class="star-ui-button--loading" />
 		<slot></slot>
 	</component>
 </template>
 <script setup lang="tsx">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { Size, ThemeColor } from "../../../types";
+import { IconLoading } from "../../../icons";
 const {
 	size = "medium",
 	theme = "default",
 	disabled = false,
 	href,
+	loading: userLoading,
+	onClick,
 } = defineProps<{
 	size?: Size;
 	theme?: "default" | ThemeColor;
 	disabled?: boolean;
 	href?: string;
+	loading?: boolean;
+	onClick?: (ev: MouseEvent) => any;
 }>();
 const dynComp = computed(() => {
 	if (href && !disabled) {
@@ -34,6 +41,18 @@ const dynComp = computed(() => {
 	}
 	return { tag: "button", prop: { disabled } };
 });
+const localLoading = ref(false);
+const loading = computed(() => userLoading || localLoading.value);
+const emit = defineEmits<{ (ev: "click", e: MouseEvent) }>();
+
+async function handleClick(e: MouseEvent) {
+	if (loading.value || disabled) return;
+	const ret = onClick?.(e);
+	if (ret instanceof Promise) {
+		localLoading.value = true;
+		ret.finally(() => (localLoading.value = false));
+	}
+}
 </script>
 
 <style>
@@ -90,5 +109,8 @@ a.star-ui-button {
 		var(--star-ui-disabled-color)
 	);
 	cursor: not-allowed;
+}
+.star-ui-button--loading {
+	margin-right: 0.2em;
 }
 </style>
