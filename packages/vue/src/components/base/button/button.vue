@@ -34,7 +34,7 @@ const {
 	disabled?: boolean;
 	href?: string;
 	loading?: boolean;
-	onClick?: (ev: MouseEvent) => any;
+	onClick?: ((ev: MouseEvent) => any) | ((ev: MouseEvent) => any)[];
 }>();
 const dynComp = computed(() => {
 	if (href && !disabled) {
@@ -46,9 +46,20 @@ const localLoading = ref(false);
 const loading = computed(() => userLoading || localLoading.value);
 const emit = defineEmits<{ (ev: "click", e: MouseEvent) }>();
 
+function warpOnClick(e: MouseEvent) {
+	if (Array.isArray(onClick)) {
+		const ret = onClick.map((i) => i(e)).filter((i) => i instanceof Promise);
+		if (ret.length > 0) {
+			return Promise.all(ret);
+		}
+		return null;
+	}
+	return onClick?.(e);
+}
+
 async function handleClick(e: MouseEvent) {
 	if (loading.value || disabled) return;
-	const ret = onClick?.(e);
+	const ret = warpOnClick(e);
 	if (ret instanceof Promise) {
 		localLoading.value = true;
 		ret.finally(() => (localLoading.value = false));
