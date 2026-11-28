@@ -7,6 +7,7 @@
 			'su-container',
 			'star-ui-container',
 			'star-ui-button',
+			'su-button',
 			`star-ui-color-bg-${theme}`,
 			`star-ui-size-${size}`,
 		]"

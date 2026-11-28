@@ -5,3 +5,4 @@ export * from "./popover";
 export * from "./dialog";
 export * from "./tag";
 export * from "./pagination";
+export * from "./notification";

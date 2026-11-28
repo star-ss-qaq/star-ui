@@ -1,0 +1,17 @@
+.star-ui-layer {
+	pointer-events: none;
+	position: fixed;
+	max-width: 100vw;
+	z-index: 999999;
+}
+.star-ui-layer > * {
+	pointer-events: all;
+}
+.star-ui-layer--item{
+	padding: var(--star-ui-default-padding);
+	max-height: 100vh;
+	transition: all 0.5s;
+}
+.star-ui-layer--item--is-removing{
+	max-height: 0;
+}
