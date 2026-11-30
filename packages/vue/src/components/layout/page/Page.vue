@@ -19,6 +19,9 @@
 					</template>
 				</Menu>
 			</div>
+			<div class="star-ui star-ui-container" v-if="$slots.headerRight">
+				<slot name="headerRight"></slot>
+			</div>
 		</header>
 		<main class="su-ui su-page--main">
 			<slot></slot>
