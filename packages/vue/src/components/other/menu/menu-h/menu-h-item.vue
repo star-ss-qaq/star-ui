@@ -45,12 +45,12 @@ const { item, childDirection = "right" } = defineProps<{
 	align-items: center;
 	justify-content: center;
 	height: 100%;
-	padding: 8px;
+	padding: var(--star-ui-default-padding);
 }
 
 .star-ui-menu-h--child-box {
 	position: absolute;
-	background-color: var(--star-ui-background-color);
+	background-color: var(--star-ui-background-color-primary);
 	opacity: 0;
 	transition: opacity 0.5s;
 	pointer-events: none;
