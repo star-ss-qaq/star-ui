@@ -13,10 +13,18 @@ const menu: MenuItem[] = [
 	{
 		title: "hello",
 	},
+	{
+		title: "hello2",
+		children: [
+			{ title: "test1" },
+			{ title: "test2", children: [{ title: "test2.1" }] },
+		],
+	},
 ];
 </script>
 <style scoped>
 .box {
 	border: 1px solid #888;
+	height: 500px;
 }
 </style>

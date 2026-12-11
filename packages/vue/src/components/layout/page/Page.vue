@@ -1,26 +1,28 @@
 <template>
 	<div class="star-ui su-page">
-		<header class="su-ui su-page--header">
-			<span
-				v-if="isMobile"
-				class="star-ui-icon-font star-ui-icon-menu su-page--mobile-menu-open"
-				@click="isOpenMenu = true"
-			>
-				<IconMenu class="star-ui-icon" />
-			</span>
-			<slot name="header"></slot>
-			<div v-if="!isMobile" class="su-page--menu-box">
-				<Menu :menu="menu" direction="h">
-					<template v-if="$slots['menu']" v-slot="item">
-						<slot name="menu" v-bind="item" />
-					</template>
-					<template v-else-if="$slots['menu-text']" v-slot:menu-text="item">
-						<slot name="text" v-bind="item" />
-					</template>
-				</Menu>
-			</div>
-			<div class="star-ui star-ui-container" v-if="$slots.headerRight">
-				<slot name="headerRight"></slot>
+		<header class="su-ui su-page--header-box">
+			<div class="su-page--header">
+				<span
+					v-if="isMobile"
+					class="star-ui-icon-font star-ui-icon-menu su-page--mobile-menu-open"
+					@click="isOpenMenu = true"
+				>
+					<IconMenu class="star-ui-icon" />
+				</span>
+				<slot name="header"></slot>
+				<div v-if="!isMobile" class="su-page--menu-box">
+					<Menu :menu="menu" direction="h">
+						<template v-if="$slots['menu']" v-slot="item">
+							<slot name="menu" v-bind="item" />
+						</template>
+						<template v-else-if="$slots['menu-text']" v-slot:menu-text="item">
+							<slot name="text" v-bind="item" />
+						</template>
+					</Menu>
+				</div>
+				<div class="star-ui star-ui-container" v-if="$slots.headerRight">
+					<slot name="headerRight"></slot>
+				</div>
 			</div>
 		</header>
 		<main class="su-ui su-page--main">
@@ -63,13 +65,17 @@ const isOpenMenu = ref(false);
 	padding: 0;
 	width: 100%;
 	height: 100%;
-	display: flex;
-	flex-direction: column;
+	overflow: auto;
+}
+.su-page--header-box {
+	background: #000;
+	position: sticky;
+	z-index: 99999;
+	top: 0;
 }
 .su-page--header {
 	display: flex;
 	flex-direction: row;
-	background: #000;
 	color: #e6eaf0;
 	align-items: center;
 }
