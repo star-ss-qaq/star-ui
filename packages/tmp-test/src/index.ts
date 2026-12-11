@@ -1,20 +1,4 @@
-import { Page } from "../../vue/src/index";
-import { createApp } from "vue";
-import App from "./App.vue";
-// createApp(Page, {
-// 	menu: [
-// 		{
-// 			name: "string",
-// 			path: "string",
-// 			title: "string",
-// 			children: [
-// 				{
-// 					name: "string",
-// 					path: "string",
-// 					title: "string",
-// 				},
-// 			],
-// 		},
-// 	],
-// }).mount("#app");
-createApp(App).mount("#app");
+// import E from "../../vue/src/components/layout/page/example/base.vue";
+import E from "../../vue/src/components/form/select/example/base.vue";
+import { createApp, h } from "vue";
+createApp(h(E)).mount("#app");
