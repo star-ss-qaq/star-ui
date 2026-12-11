@@ -18,8 +18,13 @@
 				:name="name"
 				:class="['star-ui', 'star-ui-input--inner']"
 				:disabled="disabled"
+				@compositionstart="isComposing = true"
+				@compositionend="isComposing = false"
+				@blur="isComposing = false"
 			/>
-			<div class="star-ui-placeholder" v-if="!value">{{ placeholder }}</div>
+			<div class="star-ui-placeholder" v-if="!value && !isComposing">
+				{{ placeholder }}
+			</div>
 		</div>
 		<div class="star-ui-input--append">
 			<IconClear
@@ -31,7 +36,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { useId } from "vue";
+import { ref, useId } from "vue";
 import { IconClear } from "../../../icons";
 import { Size } from "../../../types";
 
@@ -61,6 +66,7 @@ const value = defineModel<string>({
 		return v;
 	},
 });
+const isComposing = ref(false);
 </script>
 
 <style>
